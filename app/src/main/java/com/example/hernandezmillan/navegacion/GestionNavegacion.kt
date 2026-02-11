@@ -39,14 +39,16 @@ fun GestionNavegacion(){
                 is Routes.Home -> NavEntry(key) {
                     val vm: ViewModel = viewModel()
                     HomeScreen(
-                        ViewModel = vm,
+                        viewModel = vm,
                         navegaARegistro = { pilaNavegacion.add(Routes.Registro) },
+
                     )
                 }
                 is Routes.Registro -> NavEntry(key){
-                    val viewModel=viewModel()
+                    val vm: ViewModel=viewModel()
                     RegistroScreen(
-
+                        viewModel=vm,
+                        navegaAtras={pilaNavegacion.removeLastOrNull()}
                     )
                 }
                 else -> NavEntry(key){

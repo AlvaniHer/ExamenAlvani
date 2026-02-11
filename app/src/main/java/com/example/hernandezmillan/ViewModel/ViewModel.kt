@@ -4,7 +4,6 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import com.example.hernandezmillan.modelo.jugador
 import com.google.firebase.Firebase
-import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.firestore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -17,10 +16,9 @@ class ViewModel: ViewModel(){
     val emailError = _emailError.asStateFlow()
 
     private val db= Firebase.firestore //estado para el firestore
-    private val jugadorCollection=db.collection("productos")
+    private val jugadorCollection=db.collection("jugadores")
     private val _jugadores= MutableStateFlow <List<jugador>>(emptyList())
-    val jugadores: StateFlow<List<jugador>> = _jugadores.asStateFlow() 
-
+    val jugadores: StateFlow<List<jugador>> = _jugadores.asStateFlow()
 
     fun validaremail(email: String){
         //si el email no tiene @ no es un correo
@@ -53,7 +51,7 @@ class ViewModel: ViewModel(){
         }
     }
     // Función para el boton de añadir jugador
-    fun añadirJugador(nombre:String, numero:Int, urlImagen:String,nacionalidad:String, posicion:String) {
+    fun añadirJugador(nombre: String, numero: Int, posicion: String, nacionalidad: String, urlImagen: String) {
         val jugador= jugador(nombre=nombre, numero=numero, nacionalidad = nacionalidad, posicion=posicion, urlImagen = urlImagen)
         jugadorCollection.add(jugador)
             .addOnFailureListener { e ->
