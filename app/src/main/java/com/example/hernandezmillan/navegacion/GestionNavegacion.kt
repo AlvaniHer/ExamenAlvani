@@ -17,6 +17,7 @@ import com.google.firebase.auth.auth
 fun GestionNavegacion(){
     val auth= Firebase.auth
     val pilaNavegacion = rememberNavBackStack(Routes.Login) //se empieza en en login
+    val vm: ViewModel= viewModel()
 
     NavDisplay(
         backStack = pilaNavegacion,
@@ -25,7 +26,6 @@ fun GestionNavegacion(){
             when(key){
                 //Pantalla Login
                 is Routes.Login -> NavEntry(key) {
-                    val vm: ViewModel= viewModel()
                     LoginScreen(
                         auth=auth, //se pasa la firebase
                         viewModel = vm, //se pasa el viewmodel
@@ -37,7 +37,6 @@ fun GestionNavegacion(){
                 }
                 // panatalla home
                 is Routes.Home -> NavEntry(key) {
-                    val vm: ViewModel = viewModel()
                     HomeScreen(
                         viewModel = vm,
                         navegaARegistro = { pilaNavegacion.add(Routes.Registro) },
@@ -45,7 +44,6 @@ fun GestionNavegacion(){
                     )
                 }
                 is Routes.Registro -> NavEntry(key){
-                    val vm: ViewModel=viewModel()
                     RegistroScreen(
                         viewModel=vm,
                         navegaAtras={pilaNavegacion.removeLastOrNull()}

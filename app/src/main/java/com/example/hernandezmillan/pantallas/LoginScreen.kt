@@ -32,7 +32,7 @@ import com.example.hernandezmillan.R
 
 
 @Composable
-fun LoginScreen(auth: FirebaseAuth, onLoginOk :() -> Unit,navegaAHome:() -> Unit,viewModel: ViewModel) {
+fun LoginScreen(auth: FirebaseAuth,viewModel: ViewModel, onLoginOk :() -> Unit,navegaAHome:() -> Unit) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var muestraDialogoError by remember { mutableStateOf(false) }

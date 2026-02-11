@@ -8,7 +8,7 @@ data class jugadorUiState(
 data class  jugador(
     var id: String="",
     val nombre:String="",
-    val numero: Int,
+    val numero: Int=0,
     val nacionalidad: String="",
     val posicion:String="",
     val urlImagen:String="",

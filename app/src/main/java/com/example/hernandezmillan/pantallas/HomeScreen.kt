@@ -44,12 +44,6 @@ fun HomeScreen(viewModel: ViewModel, navegaARegistro: () -> Unit) {
 
     val listaJugadores by viewModel.jugadores.collectAsState()
 
-    var nombre by remember { mutableStateOf("") }
-    var numero by remember { mutableStateOf("") }
-    var nacionalidad by remember { mutableStateOf("") }
-    var posicion by remember { mutableStateOf("") }
-    var urlImagen by remember { mutableStateOf("") }
-
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
 
@@ -98,47 +92,58 @@ fun HomeScreen(viewModel: ViewModel, navegaARegistro: () -> Unit) {
 @Composable
 fun JugadorCard(jugador: jugador, onDelete: () -> Unit) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column {
+            // Imagen del jugador
             AsyncImage(
                 model = jugador.urlImagen,
                 contentDescription = null,
-                modifier = Modifier.fillMaxWidth().height(200.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(200.dp),
                 contentScale = ContentScale.Crop
             )
+
             Row(
-                modifier = Modifier.padding(16.dp).fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier
+                    .padding(16.dp)
+                    .fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "${jugador.numero}€",
-                    style = MaterialTheme.typography.bodySmall
+                    text = jugador.numero.toString(),
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.padding(end = 12.dp),
+                    color = MaterialTheme.colorScheme.primary
                 )
-                Text(
-                    text = jugador.nombre,
-                    style = MaterialTheme.typography.titleMedium
-                )
-                IconButton(
-                    onClick = { onDelete() }
+                Column(
+                    modifier = Modifier.weight(1f)
                 ) {
+                    Text(
+                        text = jugador.nombre,
+                        style = MaterialTheme.typography.titleLarge
+                    )
+                    Text(
+                        text = jugador.nacionalidad,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Text(
+                        text = jugador.posicion,
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+
+                IconButton(onClick = onDelete) {
                     Icon(
                         painter = painterResource(id = R.drawable.papelera),
                         contentDescription = "Eliminar",
-                        tint = MaterialTheme.colorScheme.primary
+                        tint = MaterialTheme.colorScheme.error
                     )
                 }
-                Text(
-                    text = "${jugador.nacionalidad}€",
-                    style = MaterialTheme.typography.bodySmall
-                )
-                Text(
-                    text = "${jugador.posicion}€",
-                    style = MaterialTheme.typography.bodySmall
-                )
-
             }
         }
     }

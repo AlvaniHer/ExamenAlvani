@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias (libs.plugins.jetbrains.kotlin.serialization) //serializacion
-    id("com.google.gms.google-services") version "4.4.0" apply false //para la conexion del firestore
+    id("com.google.gms.google-services") //para la conexion del firestore
 
 }
 
