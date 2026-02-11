@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "74515705114",
+    "project_id": "hernandezmillan-f2161",
+    "storage_bucket": "hernandezmillan-f2161.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:74515705114:android:6d03d64b6d858f0e2bd0a3",
+        "android_client_info": {
+          "package_name": "com.example.hernandezmillan"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBt6Cil-PjIiYcEx3DmVk5MisHlAHdqkUM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
