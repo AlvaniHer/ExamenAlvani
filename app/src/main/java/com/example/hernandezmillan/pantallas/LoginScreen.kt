@@ -4,11 +4,9 @@ import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -30,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.hernandezmillan.ViewModel.ViewModel
 import com.google.firebase.auth.FirebaseAuth
+import com.example.hernandezmillan.R
 
 
 @Composable
@@ -44,22 +43,26 @@ fun LoginScreen(auth: FirebaseAuth, onLoginOk :() -> Unit,navegaAHome:() -> Unit
         verticalArrangement = Arrangement.Center //Centra el contenido de arriba a abajo
     ) {
         Image(
-
+            painter = androidx.compose.ui.res.painterResource(id = R.drawable.logo),
+            contentDescription = "Logo",
+            modifier = Modifier
+                .width(300.dp)
+                .height(300.dp), // Altura fija para que no ocupe toda la pantalla
+            contentScale = androidx.compose.ui.layout.ContentScale.Crop
         )
-        Text("Loging", fontSize = 25.sp,)
+        Text("Inicia Sesion", fontSize = 25.sp,)
         Spacer(Modifier.height(16.dp))
-        //espacio de email
+        //email
         OutlinedTextField(
             value = email,
             onValueChange = {
                 email = it
                 viewModel.validaremail(it) //verificar si es un email
             },
-            // Aquí se cumple la instrucción: Mostrar contador de caracteres
             label = { Text("Email") },
         )
         Spacer(Modifier.height(16.dp))
-        //espacio contraseña
+        //contraseña
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
@@ -92,7 +95,7 @@ fun LoginScreen(auth: FirebaseAuth, onLoginOk :() -> Unit,navegaAHome:() -> Unit
             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
             shape = RoundedCornerShape(12.dp)
         ) {
-            Text("Entrar", style = MaterialTheme.typography.titleLarge)
+            Text("Login", style = MaterialTheme.typography.titleLarge)
         }
     }
     // Diálogo de error (según la guía )
